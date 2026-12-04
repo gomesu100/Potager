@@ -170,7 +170,7 @@ function raceTable(){
     return '<p class="small">戦績の詳細は準備中です。</p>';
   }
   const head = ['日付','場所','R','レース名','距離','着順','騎手','斤量','馬体重','賞金'];
-  let h = '<div class="race-wrap"><table class="race-table"><tr>' + head.map(x=>'<th>'+x+'</th>').join('') + '</tr>';
+  let h = '<div class="race-wrap" tabindex="0"><table class="race-table"><tr>' + head.map(x=>'<th>'+x+'</th>').join('') + '</tr>';
   for(const r of RACES){
     // r: 26-col sheet row
     const fin = r[16];
@@ -300,7 +300,7 @@ function birthCalendar(){
 
 function siblingsTable(){
   if(!SIBLINGS || !SIBLINGS.length) return '<p class="small">準備中です。</p>';
-  let h = '<div class="race-wrap"><table class="race-table"><tr><th>生年</th><th>馬名</th><th>性</th><th>父</th><th>戦績</th><th>備考</th></tr>';
+  let h = '<div class="race-wrap" tabindex="0"><table class="race-table"><tr><th>生年</th><th>馬名</th><th>性</th><th>父</th><th>戦績</th><th>備考</th></tr>';
   for(const s of SIBLINGS){
     h += '<tr><td>' + esc(s[0]) + '</td><td><b>' + esc(s[1]) + '</b></td><td>' + esc(s[2]) + '</td><td>' + esc(s[3]) + '</td><td>' + esc(s[4]) + '</td><td>' + esc(s[5]) + '</td></tr>';
   }
